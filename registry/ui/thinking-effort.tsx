@@ -4,6 +4,7 @@ import { Popover } from "@base-ui/react/popover";
 import { Slider } from "@base-ui/react/slider";
 import { useIcon } from "@/registry/lib/icon-context";
 import { cn } from "@/registry/lib/utils";
+import { fontWeights } from "@/registry/lib/font-weight";
 import { forwardRef, useCallback, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Button } from "@/registry/ui/button";
 
@@ -129,9 +130,19 @@ export const ThinkingEffort = forwardRef<HTMLButtonElement, ThinkingEffortProps>
     }
   }}>
     <Popover.Trigger ref={ref} disabled={disabled} title="Select model" aria-label={`Model: ${label}`}
-      render={<Button variant="ghost" size="lg" trailingIcon={ChevronDownIcon} className={cn("max-w-[min(65vw,22rem)] rounded-full", className)} />}>
+      render={<Button variant="ghost" size="lg" trailingIcon={ChevronDownIcon} className={cn("group/thinking-effort max-w-[min(65vw,22rem)] rounded-full", className)} />}>
       <span ref={measureTrigger} className="thinking-effort-trigger-label" data-open={open} aria-hidden="true">
-        <span data-label="selected">{name}{effortLabel && <span className="ml-1 text-muted-foreground">{effortLabel}</span>}</span>
+        <span data-label="selected">
+          <span className="inline-grid text-foreground" style={{
+            "--thinking-effort-title-rest": fontWeights.normal,
+            // Match the sidebar: keep optical size fixed so heavier text does not shrink.
+            "--thinking-effort-title-active": "'wght' 550, 'opsz' 14",
+          } as CSSProperties}>
+            <span aria-hidden="true" className="invisible col-start-1 row-start-1 [font-variation-settings:var(--thinking-effort-title-active)]">{name}</span>
+            <span className="col-start-1 row-start-1 transition-[font-variation-settings] duration-(--motion-fast) [font-variation-settings:var(--thinking-effort-title-rest)] group-[:enabled:hover]/thinking-effort:[font-variation-settings:var(--thinking-effort-title-active)]">{name}</span>
+          </span>
+          {effortLabel && <span className="ml-1 text-muted-foreground">{effortLabel}</span>}
+        </span>
         <span data-label="expanded">{efforts.length ? "Thinking effort" : "Select model"}</span>
       </span>
     </Popover.Trigger>

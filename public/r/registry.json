@@ -738,7 +738,8 @@
         "button",
         "icon-context",
         "utils",
-        "motion"
+        "motion",
+        "font-weight"
       ],
       "files": [
         {
