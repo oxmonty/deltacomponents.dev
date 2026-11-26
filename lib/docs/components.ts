@@ -44,6 +44,7 @@ export const componentList: ComponentEntry[] = [
   { slug: "product-card", name: "ProductCard", gridSize: "large", gridClassName: "xl:col-start-2" },
   { slug: "editor", name: "Editor", gridSize: "large" },
   { slug: "tabs", name: "Tabs", gridSize: "medium" },
+  { slug: "thinking-effort", name: "ThinkingEffort", isNew: true, gridSize: "medium" },
   { slug: "bottom-nav", name: "BottomNav", isNew: true, gridSize: "medium" },
   { slug: "switch", name: "Switch", isNew: true, gridSize: "small" },
   { slug: "button", name: "Button", gridSize: "small" },

@@ -32,11 +32,7 @@ const run = promisify(execFile);
  * wrong, not that Vercel is down. Point REGISTRY_ORIGIN at a deployment to
  * smoke-test the live one instead.
  */
-const SLUG = "code";
 const CLI = join(process.cwd(), "node_modules/.bin/shadcn");
-
-/** What `code.json` says its files land at, and so what must exist after. */
-const EXPECTED_TARGETS = ["components/ui/code.tsx", "components/ui/code-icons.tsx", "lib/prism-languages.ts"];
 
 const MIME: Record<string, string> = { ".json": "application/json" };
 
@@ -86,7 +82,7 @@ function scaffoldProject(): string {
   return dir;
 }
 
-describe.skipIf(!process.env.RUN_REGISTRY_INSTALL_TEST)("shadcn add", () => {
+describe.skipIf(!process.env.RUN_REGISTRY_INSTALL_TEST).each(["code", "thinking-effort"])("shadcn add %s", (slug) => {
   beforeAll(async () => {
     await serveRegistry();
     project = scaffoldProject();
@@ -98,12 +94,15 @@ describe.skipIf(!process.env.RUN_REGISTRY_INSTALL_TEST)("shadcn add", () => {
   });
 
   it("installs the component and every file lands at its declared target", async () => {
-    await run(CLI, ["add", `${origin}/r/${SLUG}.json`, "--yes"], {
+    await run(CLI, ["add", `${origin}/r/${slug}.json`, "--yes"], {
       cwd: project,
       timeout: 240_000,
     });
 
-    for (const target of EXPECTED_TARGETS) {
+    const item = JSON.parse(readFileSync(join(process.cwd(), `public/r/${slug}.json`), "utf8")) as {
+      files: { target: string }[];
+    };
+    for (const { target } of item.files) {
       expect(existsSync(join(project, target)), `${target} was not created`).toBe(true);
     }
   }, 300_000);
@@ -117,7 +116,7 @@ describe.skipIf(!process.env.RUN_REGISTRY_INSTALL_TEST)("shadcn add", () => {
   });
 
   it("declares no dependency the CLI would resolve against shadcn's registry", () => {
-    const item = JSON.parse(readFileSync(join(process.cwd(), `public/r/${SLUG}.json`), "utf8")) as {
+    const item = JSON.parse(readFileSync(join(process.cwd(), `public/r/${slug}.json`), "utf8")) as {
       registryDependencies?: string[];
     };
     const ours = new Set(

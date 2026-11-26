@@ -206,3 +206,10 @@ Part of the [new-component checklist](component-documentation-guidelines.md#chec
 8. **Update the table above** so the map stays complete.
 9. If you changed a tier's value, re-check every duration quoted in this file
    and in `registry.json`'s `motion` entry.
+
+### Thinking Effort source parity
+
+Thinking Effort intentionally preserves the requested Monty picker motion: a
+320ms height/view transition, 180ms label/slider travel, and a 240ms thumb
+bounce with the source easing curves. Its scoped reduced-motion rules disable
+these transitions and animations, including the thumb scale.

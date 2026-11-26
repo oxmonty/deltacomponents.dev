@@ -1,0 +1,54 @@
+---
+description: "Choose a model and its caller-defined thinking effort from one compact selector."
+---
+
+import { thinkingEffortProps, thinkingEffortValueProps, thinkingEffortModelProps } from "./thinking-effort.props";
+
+<ComponentPreview name="thinking-effort-demo" padding="compact" align="center" minHeightClass="min-h-[320px]" />
+
+Effort labels and order come from your model data. Switching models clears the effort override and uses that model’s default.
+
+## Installation
+
+<InstallTabs slug="thinking-effort" />
+
+## Usage
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { ThinkingEffort, type ThinkingEffortModel, type ThinkingEffortValue } from "@/components/ui/thinking-effort";
+
+const models: ThinkingEffortModel[] = [
+  { id: "gpt-6", name: "GPT-6", efforts: [{ value: "medium", label: "Medium" }, { value: "high", label: "High" }], defaultEffort: "medium" },
+];
+
+function Example() {
+  const [value, setValue] = useState<ThinkingEffortValue>({ model: "gpt-6" });
+  return <ThinkingEffort models={models} value={value} onValueChange={setValue} defaultModelId="gpt-6" />;
+}
+```
+
+`value` owns the selection. Changing models or choosing **Use model default** calls
+`onValueChange` with only `{ model }`; selecting an effort includes its `effort` value.
+`defaultModelId` highlights and orders a model in the menu; set `value.model` to
+choose the initial model.
+
+Supply only the effort options your application supports, ordered from least to most
+work. The demo uses sample application IDs; map them to your provider’s request format.
+The slider fill uses the shared `--focus-ring` blue token.
+
+## API Reference
+
+### ThinkingEffort
+
+<PropsTable props={thinkingEffortProps} />
+
+### ThinkingEffortValue
+
+<PropsTable props={thinkingEffortValueProps} />
+
+### ThinkingEffortModel
+
+<PropsTable props={thinkingEffortModelProps} />

@@ -64,6 +64,7 @@ import DemoTabsTabsOverrideStyling from "@/content/demos/tabs/tabs-override-styl
 import DemoTabsTabsSizes from "@/content/demos/tabs/tabs-sizes";
 import DemoTabsTabsUnderline from "@/content/demos/tabs/tabs-underline";
 import DemoTabsTabsWithIcons from "@/content/demos/tabs/tabs-with-icons";
+import DemoThinkingEffortThinkingEffortDemo from "@/content/demos/thinking-effort/thinking-effort-demo";
 import DemoTooltipTooltipBasic from "@/content/demos/tooltip/tooltip-basic";
 import DemoTooltipTooltipDelay from "@/content/demos/tooltip/tooltip-delay";
 import DemoTooltipTooltipDemo from "@/content/demos/tooltip/tooltip-demo";
@@ -322,6 +323,10 @@ export const demos: Record<string, DemoEntry> = {
   "tabs-with-icons": {
     Component: DemoTabsTabsWithIcons,
     source: "import { useIcon } from \"@/lib/icon-context\";\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from \"@/components/ui/tabs\";\n\nconst PANELS = [\n  { value: \"account\", copy: \"Manage your account settings.\" },\n  { value: \"password\", copy: \"Change your password here.\" },\n  { value: \"settings\", copy: \"Configure your preferences.\" },\n] as const;\n\nexport default function TabsWithIcons() {\n  const UserIcon = useIcon(\"user\");\n  const LockIcon = useIcon(\"lock\");\n  const SettingsIcon = useIcon(\"settings\");\n\n  return (\n    <Tabs defaultValue=\"account\" size=\"lg\" className=\"w-fit max-w-full\">\n      <TabsList>\n        <TabsTrigger value=\"account\" icon={<UserIcon />}>\n          Account\n        </TabsTrigger>\n        <TabsTrigger value=\"password\" icon={<LockIcon />}>\n          Password\n        </TabsTrigger>\n        <TabsTrigger value=\"settings\" icon={<SettingsIcon />}>\n          Settings\n        </TabsTrigger>\n      </TabsList>\n      <div className=\"relative min-h-[24px]\">\n        {PANELS.map((panel) => (\n          <TabsContent\n            key={panel.value}\n            value={panel.value}\n            className=\"absolute inset-x-0 top-0\"\n          >\n            <p className=\"text-caption text-muted-foreground\">{panel.copy}</p>\n          </TabsContent>\n        ))}\n      </div>\n    </Tabs>\n  );\n}",
+  },
+  "thinking-effort-demo": {
+    Component: DemoThinkingEffortThinkingEffortDemo,
+    source: "import { useState } from \"react\";\nimport { ThinkingEffort, type ThinkingEffortModel, type ThinkingEffortValue } from \"@/components/ui/thinking-effort\";\n\nconst MODELS: ThinkingEffortModel[] = [\n  {\n    id: \"gpt-6\",\n    name: \"GPT-6\",\n    efforts: [\n      { value: \"instant\", label: \"Instant\" },\n      { value: \"medium\", label: \"Medium\" },\n      { value: \"high\", label: \"High\" },\n      { value: \"xhigh\", label: \"Extra High\" },\n      { value: \"pro\", label: \"Pro\" },\n    ],\n    defaultEffort: \"medium\",\n  },\n  {\n    id: \"gpt-5.6-sol\",\n    name: \"GPT-5.6 Sol\",\n    efforts: [\n      { value: \"instant\", label: \"Instant\" },\n      { value: \"medium\", label: \"Medium\" },\n      { value: \"high\", label: \"High\" },\n      { value: \"xhigh\", label: \"Extra High\" },\n      { value: \"pro\", label: \"Pro\" },\n    ],\n    defaultEffort: \"medium\",\n  },\n];\n\nexport default function ThinkingEffortDemo() {\n  const [value, setValue] = useState<ThinkingEffortValue>({ model: \"gpt-6\" });\n  return <ThinkingEffort models={MODELS} value={value} onValueChange={setValue} defaultModelId=\"gpt-6\" />;\n}",
   },
   "tooltip-basic": {
     Component: DemoTooltipTooltipBasic,

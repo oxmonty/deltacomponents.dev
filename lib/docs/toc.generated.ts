@@ -738,6 +738,38 @@ export const TOC: Record<string, TocEntry[]> = {
       "depth": 3
     }
   ],
+  "/docs/thinking-effort": [
+    {
+      "id": "installation",
+      "text": "Installation",
+      "depth": 2
+    },
+    {
+      "id": "usage",
+      "text": "Usage",
+      "depth": 2
+    },
+    {
+      "id": "api-reference",
+      "text": "API Reference",
+      "depth": 2
+    },
+    {
+      "id": "thinkingeffort",
+      "text": "ThinkingEffort",
+      "depth": 3
+    },
+    {
+      "id": "thinkingeffortvalue",
+      "text": "ThinkingEffortValue",
+      "depth": 3
+    },
+    {
+      "id": "thinkingeffortmodel",
+      "text": "ThinkingEffortModel",
+      "depth": 3
+    }
+  ],
   "/docs/tooltip": [
     {
       "id": "installation",

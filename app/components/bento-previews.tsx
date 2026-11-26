@@ -3,6 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { Button } from "@/registry/ui/button";
+import ThinkingEffortDemo from "@/content/demos/thinking-effort/thinking-effort-demo";
 import { Tooltip } from "@/registry/ui/tooltip";
 import GlyphBasic from "@/content/demos/glyph/glyph-basic";
 import AlertDemo from "@/content/demos/alert/alert-demo";
@@ -194,7 +195,6 @@ function TabsPreview() {
   );
 }
 
-
 function BottomNavPreview() {
   const [value, setValue] = useState("home");
   return (
@@ -300,6 +300,7 @@ function EditorPreview() {
 }
 
 export const previewMap: Record<string, React.FC> = {
+  "thinking-effort": ThinkingEffortDemo,
   tabs: TabsPreview,
   "product-card": ProductCardPreview,
   "code": CodePreview,
