@@ -134,12 +134,13 @@ export const ThinkingEffort = forwardRef<HTMLButtonElement, ThinkingEffortProps>
       <span ref={measureTrigger} className="thinking-effort-trigger-label" data-open={open} aria-hidden="true">
         <span data-label="selected">
           <span className="inline-grid text-foreground" style={{
-            "--thinking-effort-title-rest": fontWeights.normal,
+            "--thinking-effort-title-rest": fontWeights.medium,
+            "--thinking-effort-title-rest-dark": fontWeights.normal,
             // Match the sidebar: keep optical size fixed so heavier text does not shrink.
             "--thinking-effort-title-active": "'wght' 550, 'opsz' 14",
           } as CSSProperties}>
             <span aria-hidden="true" className="invisible col-start-1 row-start-1 [font-variation-settings:var(--thinking-effort-title-active)]">{name}</span>
-            <span className="col-start-1 row-start-1 transition-[font-variation-settings] duration-(--motion-fast) [font-variation-settings:var(--thinking-effort-title-rest)] group-[:enabled:hover]/thinking-effort:[font-variation-settings:var(--thinking-effort-title-active)]">{name}</span>
+            <span className="col-start-1 row-start-1 transition-[font-variation-settings] duration-(--motion-fast) [font-variation-settings:var(--thinking-effort-title-rest)] dark:[font-variation-settings:var(--thinking-effort-title-rest-dark)] group-[:enabled:hover]/thinking-effort:[font-variation-settings:var(--thinking-effort-title-active)]">{name}</span>
           </span>
           {effortLabel && <span className="ml-1 text-muted-foreground">{effortLabel}</span>}
         </span>
