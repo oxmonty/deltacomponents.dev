@@ -159,7 +159,7 @@ export const ThinkingEffort = forwardRef<HTMLButtonElement, ThinkingEffortProps>
               {orderedModels.map((model, position) => <div key={model.id}>
                 <Button type="button" disabled={disabled} variant="ghost" size="lg" autoFocus={position === 0} trailingIcon={model.id === value.model ? CheckIcon : undefined} aria-label={`${model.name}${model.id === defaultModelId ? ", default" : ""}`} aria-pressed={model.id === value.model}
                   onClick={() => { onValueChange({ model: model.id }); setShowModels(false); }}
-                  className="h-auto min-h-9 w-full justify-between gap-2 rounded-xl px-3 py-2 text-left font-normal">
+                  className="h-auto min-h-9 w-full gap-2 rounded-xl px-3 py-2 text-left font-normal [&>span:last-child]:w-full [&>span:last-child]:justify-between [&_svg]:shrink-0">
                   <span className="flex min-w-0 flex-col gap-0.5 whitespace-normal">
                     <span>{model.name}</span>
                     {(model.description || model.id === defaultModelId) && <span className="text-xs font-normal text-muted-foreground">{model.description ?? "Default for everyday work"}</span>}
