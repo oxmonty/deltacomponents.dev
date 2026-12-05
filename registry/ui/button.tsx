@@ -164,7 +164,7 @@ interface ButtonProps
    rather than alpha so the fill and its spread ring never seam.
 
    This layer holds only the RESTING ground and that press geometry; every
-   hover and press *color* lives on the wash layer below, so the two can't
+   hover color lives on the wash layer below, so the two can't
    both paint a translucent fill and double its alpha. */
 const bgVariants: Record<string, string> = {
   primary:
@@ -179,8 +179,7 @@ const bgVariants: Record<string, string> = {
   ghost: "bg-transparent",
 };
 
-/* Hover ground. A second layer over the resting one, carrying every hover and
-   press fill, which BLOOMS out of the button's centre (75% → full) instead of
+/* Hover ground. A second layer over the resting one, carrying the hover fill, which BLOOMS out of the button's centre (75% → full) instead of
    cross-fading in place.
 
    It repeats the base layer's geometry — `inset-px` plus a same-color 1px
@@ -193,15 +192,15 @@ const bgVariants: Record<string, string> = {
    classes, so the layer itself is written once. */
 const washVariants: Record<string, string> = {
   primary:
-    "[--btn-wash:color-mix(in_oklab,var(--foreground)_90%,var(--background))] group-active:[--btn-wash:color-mix(in_oklab,var(--foreground)_80%,var(--background))]",
+    "[--btn-wash:color-mix(in_oklab,var(--foreground)_90%,var(--background))]",
   secondary:
-    "[--btn-wash:color-mix(in_oklab,var(--accent)_80%,var(--background))] group-active:[--btn-wash:var(--accent)]",
-  tertiary: "[--btn-wash:var(--hover)] group-active:[--btn-wash:var(--active)]",
+    "[--btn-wash:color-mix(in_oklab,var(--accent)_80%,var(--background))]",
+  tertiary: "[--btn-wash:var(--hover)]",
   // Ghost has no resting ground, so the wash IS the button while hovered and
   // a quicker exit reads as it blinking out. It leaves on the tier it arrived
   // on instead; `cn` drops the quicker exit duration the layer sets by default.
   ghost:
-    "[--btn-wash:var(--hover)] group-active:[--btn-wash:var(--active)] duration-(--motion-moderate)",
+    "[--btn-wash:var(--hover)] duration-(--motion-moderate)",
 };
 
 /* Forced-active (`active` prop): pressed colors at full size; the
@@ -304,22 +303,6 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
               // ground recedes crisply instead of replaying the entrance.
               "duration-(--motion-moderate-exit) group-hover:duration-(--motion-moderate)",
               "group-hover:scale-100 group-hover:opacity-100",
-              // A touch screen has no hover, so the press has to raise the
-              // ground itself — without this the only feedback on a phone is
-              // the 1px collapse, which is far too quiet to register.
-              //
-              // Instantly, not on a tier. The enter duration rides
-              // `group-hover:`, which Tailwind wraps in @media (hover: hover)
-              // and a phone therefore never gets, so a press was blooming on
-              // the 120ms exit duration — and a tap holds :active for less
-              // than that, so the ground was still on its way up when the
-              // finger lifted and it reversed. Ghost feels it worst: with no
-              // resting ground the wash IS the entire press feedback. Landing
-              // it at once means the ground is simply there for as long as
-              // the finger is, and only the release animates — the same shape
-              // as the Tabs hover wash, which appears instantly and fades.
-              "group-active:scale-100 group-active:opacity-100 group-active:duration-0",
-              "group-active:shadow-[0_0_0_0px_var(--btn-wash)]",
               washVariants[variant ?? "primary"]
             )}
           />
