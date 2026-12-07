@@ -280,10 +280,14 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const internals = (
       <>
+        {/* The 1px collapse snaps rather than transitions: on iOS WebKit an
+            animated spread drops out for a few frames as the root's scale
+            settles, which reads as a second pulse after the release. The
+            scale carries the motion. */}
         <span
           aria-hidden
           className={cn(
-            "absolute inset-px rounded-[inherit] transition-[box-shadow,background-color] [transition-duration:180ms,80ms] [transition-timing-function:cubic-bezier(0.23,1,0.32,1),ease] group-active:[transition-duration:80ms,80ms]",
+            "absolute inset-px rounded-[inherit] transition-[background-color] duration-80 ease-[ease]",
             bgClass
           )}
         />
